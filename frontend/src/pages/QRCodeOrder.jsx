@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import { QrCode, Smartphone, Utensils, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import { QrCode, Smartphone, Utensils, ShieldCheck, ArrowRight, Sparkles, RefreshCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function QRCodeOrder() {

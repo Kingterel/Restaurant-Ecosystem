@@ -1,17 +1,17 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Search, Star, Sparkles, Filter, ChevronRight, SlidersHorizontal, Flame, Heart } from 'lucide-react';
+import { Search, SlidersHorizontal, Flame, Heart, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Menu() {
   const { menuItems, addToCart, user, toggleFavorite } = useApp();
-  
+
   // Search & Filtering State
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
   const [badgeFilter, setBadgeFilter] = useState('All'); // All, Recommended, MostOrdered, Special
   const [selectedCustomItem, setSelectedCustomItem] = useState(null); // Item to customize in drawer
-  
+
   // Customization options state
   const [selectedSpiciness, setSelectedSpiciness] = useState('Medium');
   const [selectedSides, setSelectedSides] = useState('');
@@ -38,7 +38,7 @@ export default function Menu() {
 
   const handleAddToCartWithCustomizations = () => {
     if (!selectedCustomItem) return;
-    
+
     // Determine if options apply to this category
     const showSpiciness = ['Nigerian Specials', 'Grills', 'Pasta', 'Seafood'].includes(selectedCustomItem.category);
     const showSides = ['Nigerian Specials', 'Grills', 'Intercontinental Dishes', 'Seafood'].includes(selectedCustomItem.category);
@@ -55,12 +55,12 @@ export default function Menu() {
   // Filter Logic
   const filteredItems = menuItems.filter(item => {
     // Search match
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          item.description.toLowerCase().includes(searchQuery.toLowerCase());
-    
+    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.description.toLowerCase().includes(searchQuery.toLowerCase());
+
     // Category match
     const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
-    
+
     // Badge filter match
     let matchesBadge = true;
     if (badgeFilter === 'Recommended') matchesBadge = item.isChefRecommended;
@@ -72,12 +72,12 @@ export default function Menu() {
 
   return (
     <div className="min-h-screen bg-luxury-black pt-28 pb-20 relative">
-      
+
       {/* Background Decorative */}
       <div className="absolute top-0 left-0 w-full h-[300px] bg-gradient-to-b from-gold-dark/5 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        
+
         {/* Header Title */}
         <div className="text-center space-y-3 mb-12">
           <span className="text-gold uppercase tracking-widest text-xs font-semibold">GUSTO CULINARY DESIGNS</span>
@@ -112,11 +112,10 @@ export default function Menu() {
               <button
                 key={badge.id}
                 onClick={() => setBadgeFilter(badge.id)}
-                className={`text-xs px-4 py-2 rounded-xl border shrink-0 transition-all ${
-                  badgeFilter === badge.id
+                className={`text-xs px-4 py-2 rounded-xl border shrink-0 transition-all ${badgeFilter === badge.id
                     ? 'border-gold bg-gold/10 text-gold font-semibold'
                     : 'border-zinc-800 bg-luxury-black text-zinc-400 hover:border-zinc-700 hover:text-white'
-                }`}
+                  }`}
               >
                 {badge.label}
               </button>
@@ -130,11 +129,10 @@ export default function Menu() {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`text-xs uppercase tracking-widest px-6 py-3 rounded-full border shrink-0 transition-all duration-300 font-semibold ${
-                activeCategory === cat
+              className={`text-xs uppercase tracking-widest px-6 py-3 rounded-full border shrink-0 transition-all duration-300 font-semibold ${activeCategory === cat
                   ? 'bg-gold-gradient text-luxury-black border-transparent shadow-[0_4px_15px_rgba(212,175,55,0.25)]'
                   : 'bg-transparent border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700'
-              }`}
+                }`}
             >
               {cat}
             </button>
@@ -154,7 +152,7 @@ export default function Menu() {
             </button>
           </div>
         ) : (
-          <motion.div 
+          <motion.div
             layout
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
           >
@@ -181,9 +179,9 @@ export default function Menu() {
 
                   {/* Image & Badges */}
                   <div className="relative aspect-[4/3] overflow-hidden" onClick={() => handleCardClick(item)}>
-                    <img 
-                      src={item.image} 
-                      alt={item.name} 
+                    <img
+                      src={item.image}
+                      alt={item.name}
                       className="w-full h-full object-cover img-zoom cursor-pointer"
                     />
                     <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5 pointer-events-none">
@@ -220,7 +218,7 @@ export default function Menu() {
                       <div className="text-[10px] text-zinc-500 font-mono">
                         Prep Time: {item.prepTime} Mins
                       </div>
-                      
+
                       <button
                         onClick={() => handleCardClick(item)}
                         className="bg-gold hover:bg-gold-dark text-luxury-black font-semibold text-xs px-4 py-2 rounded-lg transition-colors flex items-center gap-1.5"
@@ -259,13 +257,13 @@ export default function Menu() {
             >
               {/* Image banner */}
               <div className="relative h-56">
-                <img 
-                  src={selectedCustomItem.image} 
-                  alt={selectedCustomItem.name} 
+                <img
+                  src={selectedCustomItem.image}
+                  alt={selectedCustomItem.name}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-luxury-charcoal to-transparent" />
-                <button 
+                <button
                   onClick={() => setSelectedCustomItem(null)}
                   className="absolute top-4 right-4 p-1.5 rounded-full bg-luxury-black/70 hover:bg-luxury-black text-white"
                 >
@@ -294,11 +292,10 @@ export default function Menu() {
                         <button
                           key={lvl}
                           onClick={() => setSelectedSpiciness(lvl)}
-                          className={`text-xs py-2 rounded-lg border text-center transition-colors ${
-                            selectedSpiciness === lvl
+                          className={`text-xs py-2 rounded-lg border text-center transition-colors ${selectedSpiciness === lvl
                               ? 'border-gold bg-gold/10 text-gold font-semibold'
                               : 'border-zinc-800 bg-luxury-black text-zinc-400 hover:border-zinc-700'
-                          }`}
+                            }`}
                         >
                           {lvl}
                         </button>
@@ -315,18 +312,17 @@ export default function Menu() {
                       <label className="text-xs font-semibold uppercase tracking-wider text-zinc-300">Select Custom Side</label>
                     </div>
                     <div className="space-y-2">
-                      {(selectedCustomItem.category === 'Nigerian Specials' 
+                      {(selectedCustomItem.category === 'Nigerian Specials'
                         ? ['Pounded Yam', 'Eba (Garri)', 'Premium Amala', 'Special Jollof Portion']
                         : ['Truffle Fries', 'Truffle Mash Potatoes', 'Saffron Rice', 'Sautéed Asparagus']
                       ).map((side) => (
                         <button
                           key={side}
                           onClick={() => setSelectedSides(side)}
-                          className={`w-full flex justify-between items-center px-4 py-3 rounded-lg border text-left text-xs transition-colors ${
-                            selectedSides === side
+                          className={`w-full flex justify-between items-center px-4 py-3 rounded-lg border text-left text-xs transition-colors ${selectedSides === side
                               ? 'border-gold bg-gold/10 text-white font-semibold'
                               : 'border-zinc-800 bg-luxury-black text-zinc-400 hover:border-zinc-700'
-                          }`}
+                            }`}
                         >
                           <span>{side}</span>
                           <div className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center ${selectedSides === side ? 'border-gold' : 'border-zinc-600'}`}>
