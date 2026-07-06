@@ -4,14 +4,9 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import morgan from 'morgan';
 import connectDB from './config/db.js';
+import { setupSwagger } from './config/swagger.js';
 
-import authRoutes from './routes/authRoutes.js';
-import mealRoutes from './routes/mealRoutes.js';
-import orderRoutes from './routes/orderRoutes.js';
-import reservationRoutes from './routes/reservationRoutes.js';
-import eventRoutes from './routes/eventRoutes.js';
-import riderRoutes from './routes/riderRoutes.js';
-import paymentRoutes from './routes/paymentRoutes.js';
+import apiRoutes from './routes/index.js';
 
 dotenv.config();
 const app = express();
@@ -24,14 +19,11 @@ app.use(morgan('dev'));
 // Connect to DB
 connectDB();
 
+// Swagger API Documentation
+setupSwagger(app);
+
 // Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/meals', mealRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/reservations', reservationRoutes);
-app.use('/api/events', eventRoutes);
-app.use('/api/riders', riderRoutes);
-app.use('/api/payments', paymentRoutes);
+app.use('/api', apiRoutes);
 
 // Global error handler
 app.use((err, req, res, next) => {
